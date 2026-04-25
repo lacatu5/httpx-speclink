@@ -38,8 +38,7 @@ To include URL query parameters in the request, use the `params` keyword:
 >>> r = httpx.get('https://httpbin.org/get', params=params)
 ```
 
-To see how the values get encoding into the URL string, we can inspect the
-resulting URL that was used to make the request:
+To see how the values get encoding into the URL string, we can inspect the resulting URL that was used to make the request:
 
 ```pycon
 >>> r.url
@@ -72,8 +71,7 @@ You can inspect what encoding will be used to decode the response.
 'UTF-8'
 ```
 
-In some cases the response may not contain an explicit encoding, in which case HTTPX
-will attempt to automatically determine an encoding to use.
+In some cases the response may not contain an explicit encoding, in which case HTTPX will attempt to automatically determine an encoding to use.
 
 ```pycon
 >>> r.encoding
@@ -82,8 +80,7 @@ None
 '<!doctype html>\n<html>\n<head>\n<title>Example Domain</title>...'
 ```
 
-If you need to override the standard behaviour and explicitly set the encoding to
-use, then you can do that too.
+If you need to override the standard behaviour and explicitly set the encoding to use, then you can do that too.
 
 ```pycon
 >>> r.encoding = 'ISO-8859-1'
@@ -187,8 +184,7 @@ You can also upload files, using HTTP multipart encoding:
 }
 ```
 
-You can also explicitly set the filename and content type, by using a tuple
-of items for the file value:
+You can also explicitly set the filename and content type, by using a tuple of items for the file value:
 
 ```pycon
 >>> with open('report.xls', 'rb') as report_file:
@@ -250,12 +246,12 @@ For more complicated data structures you'll often want to use JSON encoding inst
 
 ## Sending Binary Request Data
 
-For other encodings, you should use the `content=...` parameter, passing
+For other encodings, you should use the `body=...` parameter, passing
 either a `bytes` type or a generator that yields `bytes`.
 
 ```pycon
->>> content = b'Hello, world'
->>> r = httpx.post("https://httpbin.org/post", content=content)
+>>> body = b'Hello, world'
+>>> r = httpx.post("https://httpbin.org/post", body=body)
 ```
 
 You may also want to set a custom `Content-Type` header when uploading
@@ -288,7 +284,7 @@ We can raise an exception for any responses which are not a 2xx success code:
 Traceback (most recent call last):
   File "/Users/tomchristie/GitHub/encode/httpcore/httpx/models.py", line 837, in raise_for_status
     raise HTTPStatusError(message, response=self)
-httpx._exceptions.HTTPStatusError: 404 Client Error: Not Found for url: https://httpbin.org/status/404
+httpx._errors.HTTPStatusError: 404 Client Error: Not Found for url: https://httpbin.org/status/404
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
 ```
 
@@ -366,8 +362,7 @@ Or stream the text, on a line-by-line basis...
 
 HTTPX will use universal line endings, normalising all cases to `\n`.
 
-In some cases you might want to access the raw bytes on the response without applying any HTTP content decoding. In this case any content encoding that the web server has applied such as `gzip`, `deflate`, `brotli`, or `zstd` will
-not be automatically decoded.
+In some cases you might want to access the raw bytes on the response without applying any HTTP content decoding. In this case any content encoding that the web server has applied such as `gzip`, `deflate`, `brotli`, or `zstd` will not be automatically decoded.
 
 ```pycon
 >>> with httpx.stream("GET", "https://www.example.com") as r:
@@ -417,8 +412,7 @@ with additional API for accessing cookies by their domain or path.
 
 ## Redirection and History
 
-By default, HTTPX will **not** follow redirects for all HTTP methods, although
-this can be explicitly enabled.
+By default, HTTPX will **not** follow redirects for all HTTP methods, although this can be explicitly enabled.
 
 For example, GitHub redirects all HTTP requests to HTTPS.
 
@@ -444,9 +438,7 @@ URL('https://github.com/')
 [<Response [301 Moved Permanently]>]
 ```
 
-The `history` property of the response can be used to inspect any followed redirects.
-It contains a list of any redirect responses that were followed, in the order
-in which they were made.
+The `history` property of the response can be used to inspect any followed redirects. It contains a list of any redirect responses that were followed, in the order in which they were made.
 
 ## Timeouts
 
@@ -482,12 +474,12 @@ functions:
 ```
 
 To provide credentials for Digest authentication you'll need to instantiate
-a `DigestAuth` object with the plaintext username and password as arguments.
+an `Auth` object with the plaintext username and password as arguments.
 This object can be then passed as the `auth` argument to the request methods
 as above:
 
 ```pycon
->>> auth = httpx.DigestAuth("my_user", "password123")
+>>> auth = httpx.BasicAuth("my_user", "password123")
 >>> httpx.get("https://example.com", auth=auth)
 <Response [200 OK]>
 ```
@@ -544,4 +536,5 @@ except httpx.HTTPStatusError as exc:
     print(f"Error response {exc.response.status_code} while requesting {exc.request.url!r}.")
 ```
 
-For a full list of available exceptions, see [Exceptions (API Reference)](exceptions.md).
+For a full list of available exceptions, see [Exceptions (API Reference)](httpx/_errors.py).
+

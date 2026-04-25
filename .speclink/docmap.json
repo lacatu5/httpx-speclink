@@ -1,12 +1,12 @@
 {
-  "codebase_sha": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+  "codebase_sha": "cf1f3ee9fedf907cdac72422825272f3fbd695c8",
   "mappings": [
     {
       "doc_file": "docs/quickstart.md",
       "sections": [
         {
           "heading": "Authentication",
-          "hash": "17deb7909c1691139e82537635dc548b9a22c1b4dcfd1a2e1ab139e492f4a6e3",
+          "hash": "c01c5455abab3f92307508a34bbf84814d80919e489c0beb62ca21e7b4518885",
           "files": [
             "httpx/__init__.py",
             "httpx/_api.py",
@@ -49,9 +49,9 @@
         },
         {
           "heading": "Exceptions",
-          "hash": "27c7f1ea6ce87bb12e53774669673e1301888ad30ddf16de06bd2c15bf57760d",
+          "hash": "8f6fa5621a1918d553a20cb67722ec38da248a3ad74e10e95c40a3573f0903d9",
           "files": [
-            "httpx/_exceptions.py"
+            "httpx/_errors.py"
           ]
         },
         {
@@ -63,7 +63,7 @@
         },
         {
           "heading": "Passing Parameters in URLs",
-          "hash": "93313e94699fa95a40bf69a2a68bb14f734c702da901b147a939cf524d7e6488",
+          "hash": "f32e56de8f108dd6226452e6dae3732d43b5d8c59e3aa34c56a3bbbd78c9745b",
           "files": [
             "httpx/_api.py",
             "httpx/_client.py",
@@ -86,7 +86,7 @@
         },
         {
           "heading": "Redirection and History",
-          "hash": "e86eebb0e8652a759dcd93de07394cfa6b8ee719bc40e5e792aaa6aaaf4443e5",
+          "hash": "a4b667e1b9627f3392f8f0f3e26cca92ad6d9349459463aed37d3589f817f290",
           "files": [
             "httpx/_api.py",
             "httpx/_client.py",
@@ -96,7 +96,7 @@
         },
         {
           "heading": "Response Content",
-          "hash": "abc76ecc16ad95e5e6bc4a8176b150c6dc2e1e7a59e2d5bf460b14496f159b6e",
+          "hash": "ebc51fc78b61fefea587056e594015e91ca0c364838cd6c4699398f1b16cdbc7",
           "files": [
             "httpx/_api.py",
             "httpx/_client.py",
@@ -115,18 +115,18 @@
         },
         {
           "heading": "Response Status Codes",
-          "hash": "a5aa044429d6fa8987b2bc805383627339ec1e0a75540c8ae3280c136fc0495f",
+          "hash": "16e1702c92fe99c7c92b2632c2b2a989542177d12c5bc1ad879dc8d9c8f073a8",
           "files": [
             "httpx/_api.py",
-            "httpx/_exceptions.py",
+            "httpx/_errors.py",
+            "httpx/_http_status.py",
             "httpx/_models.py",
-            "httpx/_status_codes.py",
             "tests/test_api.py"
           ]
         },
         {
           "heading": "Sending Binary Request Data",
-          "hash": "a4e5972e7e01c4812355876eeabacf905d7b08fd7e6357c6a89411473a396291",
+          "hash": "8de99614dea3d054107f4ebdcf9a8bf943d3867dd793b85d56894b3a27d82e63",
           "files": [
             "httpx/_api.py",
             "httpx/_client.py",
@@ -159,7 +159,7 @@
         },
         {
           "heading": "Sending Multipart File Uploads",
-          "hash": "efd7830b7499786edc010c9dc795a69d5058044f62efeeb1b46c93816249aa34",
+          "hash": "5c9b0e3b9d03b3881500c1dde19b27cf66c8ff7f885ec4bd28c8a798601e7508",
           "files": [
             "httpx/_api.py",
             "httpx/_client.py",
@@ -170,7 +170,7 @@
         },
         {
           "heading": "Streaming Responses",
-          "hash": "d385e01441d175066a11183dbed6ea59f9a74ce0ef0b97dd4a4cb8d912c17e6e",
+          "hash": "220b21620450c92c390c16ac8873455e16382261b21e03e81009828d0eb9ffb1",
           "files": [
             "httpx/__init__.py",
             "httpx/_api.py",
