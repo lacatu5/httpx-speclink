@@ -24,7 +24,7 @@ import typing
 
 import idna
 
-from ._exceptions import InvalidURL
+from ._errors import InvalidURL
 
 MAX_URL_LENGTH = 65536
 

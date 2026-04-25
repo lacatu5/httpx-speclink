@@ -21,7 +21,7 @@ from ._decoders import (
     TextChunker,
     TextDecoder,
 )
-from ._exceptions import (
+from ._errors import (
     CookieConflict,
     HTTPStatusError,
     RequestNotRead,
@@ -31,7 +31,7 @@ from ._exceptions import (
     request_context,
 )
 from ._multipart import get_multipart_boundary_from_content_type
-from ._status_codes import codes
+from ._http_status import codes
 from ._types import (
     AsyncByteStream,
     CookieTypes,
@@ -46,7 +46,7 @@ from ._types import (
     SyncByteStream,
 )
 from ._urls import URL
-from ._utils import to_bytes_or_str, to_str
+from ._helpers import to_bytes_or_str, to_str
 
 __all__ = ["Cookies", "Headers", "Request", "Response"]
 

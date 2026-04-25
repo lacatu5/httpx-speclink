@@ -1,0 +1,205 @@
+{
+  "codebase_sha": "cf1f3ee9fedf907cdac72422825272f3fbd695c8",
+  "mappings": [
+    {
+      "doc_file": "docs/quickstart.md",
+      "sections": [
+        {
+          "heading": "Authentication",
+          "hash": "c01c5455abab3f92307508a34bbf84814d80919e489c0beb62ca21e7b4518885",
+          "files": [
+            "httpx/__init__.py",
+            "httpx/_api.py",
+            "httpx/_auth.py",
+            "httpx/_client.py",
+            "httpx/_main.py",
+            "tests/test_auth.py"
+          ]
+        },
+        {
+          "heading": "Binary Response Content",
+          "hash": "56a75a77b67248cb2e808f37ad6c18bb21f7784b39fa57933aaebca30621a428",
+          "files": [
+            "httpx/_content.py",
+            "httpx/_decoders.py",
+            "httpx/_models.py",
+            "tests/models/test_responses.py"
+          ]
+        },
+        {
+          "heading": "Cookies",
+          "hash": "d4c0f3fb9c164a4faa705323866c94b2a6ffd9f3bd81d755dac7a7a375c199ce",
+          "files": [
+            "httpx/_api.py",
+            "httpx/_client.py",
+            "httpx/_models.py",
+            "tests/client/test_cookies.py"
+          ]
+        },
+        {
+          "heading": "Custom Headers",
+          "hash": "2a7cb9a770d0507e698e82d4041a6d689df78eb0cd059f05c7c5d3831cd1bf30",
+          "files": [
+            "httpx/_api.py",
+            "httpx/_client.py",
+            "httpx/_main.py",
+            "httpx/_models.py",
+            "tests/client/test_headers.py"
+          ]
+        },
+        {
+          "heading": "Exceptions",
+          "hash": "8f6fa5621a1918d553a20cb67722ec38da248a3ad74e10e95c40a3573f0903d9",
+          "files": [
+            "httpx/_errors.py"
+          ]
+        },
+        {
+          "heading": "JSON Response Content",
+          "hash": "a8e564e44dd704385b4aeddfb1bcfc31d8b3e1f2d4a238365ad1d91547cb3401",
+          "files": [
+            "httpx/_api.py"
+          ]
+        },
+        {
+          "heading": "Passing Parameters in URLs",
+          "hash": "f32e56de8f108dd6226452e6dae3732d43b5d8c59e3aa34c56a3bbbd78c9745b",
+          "files": [
+            "httpx/_api.py",
+            "httpx/_client.py",
+            "httpx/_urlparse.py",
+            "httpx/_urls.py",
+            "tests/models/test_queryparams.py",
+            "tests/models/test_requests.py"
+          ]
+        },
+        {
+          "heading": "QuickStart",
+          "hash": "4a5633845f893eb6ecb9e1bafae75fe664dd43b7425ccd3cd2e5a7b72d79a61c",
+          "files": [
+            "httpx/__init__.py",
+            "httpx/_api.py",
+            "httpx/_client.py",
+            "httpx/_models.py",
+            "tests/test_api.py"
+          ]
+        },
+        {
+          "heading": "Redirection and History",
+          "hash": "a4b667e1b9627f3392f8f0f3e26cca92ad6d9349459463aed37d3589f817f290",
+          "files": [
+            "httpx/_api.py",
+            "httpx/_client.py",
+            "httpx/_main.py",
+            "tests/client/test_redirects.py"
+          ]
+        },
+        {
+          "heading": "Response Content",
+          "hash": "ebc51fc78b61fefea587056e594015e91ca0c364838cd6c4699398f1b16cdbc7",
+          "files": [
+            "httpx/_api.py",
+            "httpx/_client.py",
+            "httpx/_content.py",
+            "httpx/_decoders.py",
+            "httpx/_models.py",
+            "tests/models/test_responses.py"
+          ]
+        },
+        {
+          "heading": "Response Headers",
+          "hash": "f125cabb059a5f949cffad4084e591d81548f8a01a5dcc5999e89e3d6420a3df",
+          "files": [
+            "httpx/_models.py"
+          ]
+        },
+        {
+          "heading": "Response Status Codes",
+          "hash": "16e1702c92fe99c7c92b2632c2b2a989542177d12c5bc1ad879dc8d9c8f073a8",
+          "files": [
+            "httpx/_api.py",
+            "httpx/_errors.py",
+            "httpx/_http_status.py",
+            "httpx/_models.py",
+            "tests/test_api.py"
+          ]
+        },
+        {
+          "heading": "Sending Binary Request Data",
+          "hash": "8de99614dea3d054107f4ebdcf9a8bf943d3867dd793b85d56894b3a27d82e63",
+          "files": [
+            "httpx/_api.py",
+            "httpx/_client.py",
+            "httpx/_content.py",
+            "httpx/_multipart.py",
+            "httpx/_transports/wsgi.py",
+            "httpx/_types.py",
+            "tests/models/test_requests.py",
+            "tests/test_api.py"
+          ]
+        },
+        {
+          "heading": "Sending Form Encoded Data",
+          "hash": "9fd242cf87db498a33bfa18bb7ac293e05eb84345e59383068c46cc0b25e4a41",
+          "files": [
+            "httpx/_api.py",
+            "httpx/_client.py",
+            "httpx/_multipart.py",
+            "tests/models/test_requests.py"
+          ]
+        },
+        {
+          "heading": "Sending JSON Encoded Data",
+          "hash": "ad0d762548793fc5679b795a5098e175d8ec27abc685b461956478afeef0743d",
+          "files": [
+            "httpx/_api.py",
+            "httpx/_content.py",
+            "tests/models/test_requests.py"
+          ]
+        },
+        {
+          "heading": "Sending Multipart File Uploads",
+          "hash": "5c9b0e3b9d03b3881500c1dde19b27cf66c8ff7f885ec4bd28c8a798601e7508",
+          "files": [
+            "httpx/_api.py",
+            "httpx/_client.py",
+            "httpx/_content.py",
+            "httpx/_multipart.py",
+            "tests/test_multipart.py"
+          ]
+        },
+        {
+          "heading": "Streaming Responses",
+          "hash": "220b21620450c92c390c16ac8873455e16382261b21e03e81009828d0eb9ffb1",
+          "files": [
+            "httpx/__init__.py",
+            "httpx/_api.py",
+            "httpx/_client.py",
+            "httpx/_content.py",
+            "httpx/_decoders.py",
+            "httpx/_models.py",
+            "httpx/_transports/asgi.py",
+            "httpx/_transports/default.py",
+            "httpx/_transports/wsgi.py",
+            "httpx/_types.py",
+            "tests/models/test_requests.py",
+            "tests/models/test_responses.py",
+            "tests/test_api.py"
+          ]
+        },
+        {
+          "heading": "Timeouts",
+          "hash": "7009d93b075d61ba7e893305af52a40c0dc9eeab611ee14673b5d4557d4600f9",
+          "files": [
+            "httpx/_api.py",
+            "httpx/_client.py",
+            "httpx/_config.py",
+            "httpx/_main.py",
+            "tests/test_config.py",
+            "tests/test_timeouts.py"
+          ]
+        }
+      ]
+    }
+  ]
+}

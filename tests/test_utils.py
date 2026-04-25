@@ -6,7 +6,7 @@ import random
 import pytest
 
 import httpx
-from httpx._utils import URLPattern, get_environment_proxies
+from httpx._helpers import URLPattern, get_environment_proxies
 
 
 @pytest.mark.parametrize(

@@ -11,7 +11,7 @@ import io
 import typing
 import zlib
 
-from ._exceptions import DecodingError
+from ._errors import DecodingError
 
 # Brotli support is optional
 try:
