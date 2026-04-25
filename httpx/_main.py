@@ -15,7 +15,7 @@ import rich.syntax
 import rich.table
 
 from ._client import Client
-from ._exceptions import RequestError
+from ._errors import RequestError
 from ._models import Response
 from ._http_status import codes
 

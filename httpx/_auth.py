@@ -8,7 +8,7 @@ import typing
 from base64 import b64encode
 from urllib.request import parse_http_list
 
-from ._exceptions import ProtocolError
+from ._errors import ProtocolError
 from ._models import Cookies, Request, Response
 from ._helpers import to_bytes, to_str, unquote
 

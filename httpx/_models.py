@@ -21,7 +21,7 @@ from ._decoders import (
     TextChunker,
     TextDecoder,
 )
-from ._exceptions import (
+from ._errors import (
     CookieConflict,
     HTTPStatusError,
     RequestNotRead,

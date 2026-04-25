@@ -13,7 +13,7 @@ from typing import (
 )
 from urllib.parse import urlencode
 
-from ._exceptions import StreamClosed, StreamConsumed
+from ._errors import StreamClosed, StreamConsumed
 from ._multipart import MultipartStream
 from ._types import (
     AsyncByteStream,

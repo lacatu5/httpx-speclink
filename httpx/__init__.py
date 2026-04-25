@@ -4,7 +4,7 @@ from ._auth import *
 from ._client import *
 from ._config import *
 from ._content import *
-from ._exceptions import *
+from ._errors import *
 from ._models import *
 from ._http_status import *
 from ._transports import *

@@ -20,7 +20,7 @@ from ._config import (
     Timeout,
 )
 from ._decoders import SUPPORTED_DECODERS
-from ._exceptions import (
+from ._errors import (
     InvalidURL,
     RemoteProtocolError,
     TooManyRedirects,
