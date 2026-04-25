@@ -54,6 +54,39 @@ You can also pass a list of items as a value:
 URL('https://httpbin.org/get?key1=value1&key2=value2&key2=value3')
 ```
 
+## Working with URLs
+
+HTTPX provides a `URL` class that allows you to build and manipulate URLs programmatically.
+
+```pycon
+>>> url = httpx.URL("https://example.com/api")
+>>> url.host
+'example.com'
+>>> url.path
+'/api'
+```
+
+You can merge a base URL with a relative path, which is useful when working with API endpoints:
+
+```pycon
+>>> base = httpx.URL("https://example.com/api/v1/")
+>>> url = base.copy_merge_path("/api/v2/users")
+>>> str(url)
+'https://example.com/api/v2/users'
+```
+
+You can also access query parameters directly from a URL object:
+
+```pycon
+>>> url = httpx.URL("https://example.com/search?q=httpx&page=2")
+>>> url.params
+QueryParams('q=httpx&page=2')
+>>> url.params["q"]
+'httpx'
+>>> url.params["page"]
+'2'
+```
+
 ## Response Content
 
 HTTPX will automatically handle decoding the response content into Unicode text.
