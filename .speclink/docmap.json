@@ -1,5 +1,5 @@
 {
-  "codebase_sha": "cf1f3ee9fedf907cdac72422825272f3fbd695c8",
+  "codebase_sha": "72d11e15c882ee582854b5051435861217a0fdfb",
   "mappings": [
     {
       "doc_file": "docs/quickstart.md",
@@ -197,6 +197,17 @@
             "httpx/_main.py",
             "tests/test_config.py",
             "tests/test_timeouts.py"
+          ]
+        },
+        {
+          "heading": "Working with URLs",
+          "hash": "00b69fae71d962fc55d080c350e6d2a0448c4ddcdc4c61ae89d095516e7c3d9b",
+          "files": [
+            "httpx/_api.py",
+            "httpx/_helpers.py",
+            "httpx/_models.py",
+            "httpx/_urlparse.py",
+            "httpx/_urls.py"
           ]
         }
       ]
