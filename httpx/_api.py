@@ -126,7 +126,7 @@ def stream(
     url: URL | str,
     *,
     params: QueryParamTypes | None = None,
-    content: RequestContent | None = None,
+    body: RequestContent | None = None,
     data: RequestData | None = None,
     files: RequestFiles | None = None,
     json: typing.Any | None = None,
@@ -159,7 +159,7 @@ def stream(
         with client.stream(
             method=method,
             url=url,
-            content=content,
+            body=body,
             data=data,
             files=files,
             json=json,

@@ -23,7 +23,7 @@ from ._types import (
     ResponseContent,
     SyncByteStream,
 )
-from ._utils import peek_filelike_length, primitive_value_to_str
+from ._helpers import peek_filelike_length, primitive_value_to_str
 
 __all__ = ["ByteStream"]
 

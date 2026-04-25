@@ -6,7 +6,7 @@ from ._config import *
 from ._content import *
 from ._exceptions import *
 from ._models import *
-from ._status_codes import *
+from ._http_status import *
 from ._transports import *
 from ._types import *
 from ._urls import *
@@ -49,7 +49,6 @@ __all__ = [
     "create_ssl_context",
     "DecodingError",
     "delete",
-    "DigestAuth",
     "FunctionAuth",
     "get",
     "head",
