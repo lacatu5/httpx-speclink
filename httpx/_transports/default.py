@@ -36,7 +36,7 @@ if typing.TYPE_CHECKING:
     import httpx  # pragma: no cover
 
 from .._config import DEFAULT_LIMITS, Limits, Proxy, create_ssl_context
-from .._exceptions import (
+from .._errors import (
     ConnectError,
     ConnectTimeout,
     LocalProtocolError,

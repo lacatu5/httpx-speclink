@@ -15,7 +15,7 @@ from ._types import (
     RequestFiles,
     SyncByteStream,
 )
-from ._utils import (
+from ._helpers import (
     peek_filelike_length,
     primitive_value_to_str,
     to_bytes,

@@ -13,7 +13,7 @@ from typing import (
 )
 from urllib.parse import urlencode
 
-from ._exceptions import StreamClosed, StreamConsumed
+from ._errors import StreamClosed, StreamConsumed
 from ._multipart import MultipartStream
 from ._types import (
     AsyncByteStream,
@@ -23,7 +23,7 @@ from ._types import (
     ResponseContent,
     SyncByteStream,
 )
-from ._utils import peek_filelike_length, primitive_value_to_str
+from ._helpers import peek_filelike_length, primitive_value_to_str
 
 __all__ = ["ByteStream"]
 

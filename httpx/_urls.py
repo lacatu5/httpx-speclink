@@ -7,7 +7,7 @@ import idna
 
 from ._types import QueryParamTypes
 from ._urlparse import urlparse
-from ._utils import primitive_value_to_str
+from ._helpers import primitive_value_to_str
 
 __all__ = ["URL", "QueryParams"]
 
