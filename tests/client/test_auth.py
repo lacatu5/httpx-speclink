@@ -165,7 +165,7 @@ async def test_basic_auth() -> None:
     auth = ("user", "password123")
     app = App()
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response = await client.get(url, auth=auth)
 
     assert response.status_code == 200
@@ -181,7 +181,7 @@ async def test_basic_auth_with_stream() -> None:
     auth = ("user", "password123")
     app = App()
 
-    async with httpx.AsyncClient(
+    async with httpx.AsyncC(
         transport=httpx.MockTransport(app), auth=auth
     ) as client:
         async with client.stream("GET", url) as response:
@@ -196,7 +196,7 @@ async def test_basic_auth_in_url() -> None:
     url = "https://user:password123@example.org/"
     app = App()
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response = await client.get(url)
 
     assert response.status_code == 200
@@ -209,7 +209,7 @@ async def test_basic_auth_on_session() -> None:
     auth = ("user", "password123")
     app = App()
 
-    async with httpx.AsyncClient(
+    async with httpx.AsyncC(
         transport=httpx.MockTransport(app), auth=auth
     ) as client:
         response = await client.get(url)
@@ -227,7 +227,7 @@ async def test_custom_auth() -> None:
         request.headers["Authorization"] = "Token 123"
         return request
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response = await client.get(url, auth=auth)
 
     assert response.status_code == 200
@@ -291,7 +291,7 @@ async def test_auth_disable_per_request() -> None:
     auth = ("user", "password123")
     app = App()
 
-    async with httpx.AsyncClient(
+    async with httpx.AsyncC(
         transport=httpx.MockTransport(app), auth=auth
     ) as client:
         response = await client.get(url, auth=None)
@@ -313,7 +313,7 @@ async def test_auth_hidden_header() -> None:
     auth = ("example-username", "example-password")
     app = App()
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response = await client.get(url, auth=auth)
 
     assert "'authorization': '[secure]'" in str(response.request.headers)
@@ -323,7 +323,7 @@ async def test_auth_hidden_header() -> None:
 async def test_auth_property() -> None:
     app = App()
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         assert client.auth is None
 
         client.auth = ("user", "password123")
@@ -340,12 +340,12 @@ async def test_auth_invalid_type() -> None:
     app = App()
 
     with pytest.raises(TypeError):
-        client = httpx.AsyncClient(
+        client = httpx.AsyncC(
             transport=httpx.MockTransport(app),
             auth="not a tuple, not a callable",  # type: ignore
         )
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         with pytest.raises(TypeError):
             await client.get(auth="not a tuple, not a callable")  # type: ignore
 
@@ -359,7 +359,7 @@ async def test_digest_auth_returns_no_auth_if_no_digest_header_in_response() -> 
     auth = httpx.DigestAuth(username="user", password="password123")
     app = App()
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response = await client.get(url, auth=auth)
 
     assert response.status_code == 200
@@ -388,7 +388,7 @@ async def test_digest_auth_200_response_including_digest_auth_header() -> None:
     auth_header = 'Digest realm="realm@host.com",qop="auth",nonce="abc",opaque="xyz"'
     app = App(auth_header=auth_header, status_code=200)
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response = await client.get(url, auth=auth)
 
     assert response.status_code == 200
@@ -402,7 +402,7 @@ async def test_digest_auth_401_response_without_digest_auth_header() -> None:
     auth = httpx.DigestAuth(username="user", password="password123")
     app = App(auth_header="", status_code=401)
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response = await client.get(url, auth=auth)
 
     assert response.status_code == 401
@@ -431,7 +431,7 @@ async def test_digest_auth(
     auth = httpx.DigestAuth(username="user", password="password123")
     app = DigestApp(algorithm=algorithm)
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response = await client.get(url, auth=auth)
 
     assert response.status_code == 200
@@ -462,7 +462,7 @@ async def test_digest_auth_no_specified_qop() -> None:
     auth = httpx.DigestAuth(username="user", password="password123")
     app = DigestApp(qop="")
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response = await client.get(url, auth=auth)
 
     assert response.status_code == 200
@@ -494,7 +494,7 @@ async def test_digest_auth_qop_including_spaces_and_auth_returns_auth(qop: str) 
     auth = httpx.DigestAuth(username="user", password="password123")
     app = DigestApp(qop=qop)
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response = await client.get(url, auth=auth)
 
     assert response.status_code == 200
@@ -507,7 +507,7 @@ async def test_digest_auth_qop_auth_int_not_implemented() -> None:
     auth = httpx.DigestAuth(username="user", password="password123")
     app = DigestApp(qop="auth-int")
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         with pytest.raises(NotImplementedError):
             await client.get(url, auth=auth)
 
@@ -518,7 +518,7 @@ async def test_digest_auth_qop_must_be_auth_or_auth_int() -> None:
     auth = httpx.DigestAuth(username="user", password="password123")
     app = DigestApp(qop="not-auth")
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         with pytest.raises(httpx.ProtocolError):
             await client.get(url, auth=auth)
 
@@ -529,7 +529,7 @@ async def test_digest_auth_incorrect_credentials() -> None:
     auth = httpx.DigestAuth(username="user", password="password123")
     app = DigestApp(send_response_after_attempt=2)
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response = await client.get(url, auth=auth)
 
     assert response.status_code == 401
@@ -542,7 +542,7 @@ async def test_digest_auth_reuses_challenge() -> None:
     auth = httpx.DigestAuth(username="user", password="password123")
     app = DigestApp()
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response_1 = await client.get(url, auth=auth)
         response_2 = await client.get(url, auth=auth)
 
@@ -559,7 +559,7 @@ async def test_digest_auth_resets_nonce_count_after_401() -> None:
     auth = httpx.DigestAuth(username="user", password="password123")
     app = DigestApp()
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response_1 = await client.get(url, auth=auth)
         assert response_1.status_code == 200
         assert len(response_1.history) == 1
@@ -608,7 +608,7 @@ async def test_async_digest_auth_raises_protocol_error_on_malformed_header(
     auth = httpx.DigestAuth(username="user", password="password123")
     app = App(auth_header=auth_header, status_code=401)
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         with pytest.raises(httpx.ProtocolError):
             await client.get(url, auth=auth)
 
@@ -642,7 +642,7 @@ async def test_async_auth_history() -> None:
     auth = RepeatAuth(repeat=2)
     app = App(auth_header="abc")
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response = await client.get(url, auth=auth)
 
     assert response.status_code == 200
@@ -701,7 +701,7 @@ async def test_digest_auth_unavailable_streaming_body():
     async def streaming_body() -> typing.AsyncIterator[bytes]:
         yield b"Example request body"  # pragma: no cover
 
-    async with httpx.AsyncClient(transport=ConsumeBodyTransport(app)) as client:
+    async with httpx.AsyncC(transport=ConsumeBodyTransport(app)) as client:
         with pytest.raises(httpx.StreamConsumed):
             await client.post(url, content=streaming_body(), auth=auth)
 
@@ -716,7 +716,7 @@ async def test_async_auth_reads_response_body() -> None:
     auth = ResponseBodyAuth("xyz")
     app = App()
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response = await client.get(url, auth=auth)
 
     assert response.status_code == 200
@@ -750,7 +750,7 @@ async def test_async_auth() -> None:
     auth = SyncOrAsyncAuth()
     app = App()
 
-    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(app)) as client:
         response = await client.get(url, auth=auth)
 
     assert response.status_code == 200

@@ -34,8 +34,8 @@ that demonstrates the issue.
 Some possibly useful tips for narrowing down potential issues...
 
 - Does the issue exist on HTTP/1.1, or HTTP/2, or both?
-- Does the issue exist with `Client`, `AsyncClient`, or both?
-- When using `AsyncClient` does the issue exist when using `asyncio` or `trio`, or both?
+- Does the issue exist with `Client`, `AsyncC`, or both?
+- When using `AsyncC` does the issue exist when using `asyncio` or `trio`, or both?
 
 ## Development
 

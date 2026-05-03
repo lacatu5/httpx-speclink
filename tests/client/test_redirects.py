@@ -153,7 +153,7 @@ def test_next_request():
 
 @pytest.mark.anyio
 async def test_async_next_request():
-    async with httpx.AsyncClient(transport=httpx.MockTransport(redirects)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(redirects)) as client:
         request = client.build_request("POST", "https://example.org/redirect_303")
         response = await client.send(request, follow_redirects=False)
         assert response.status_code == httpx.codes.SEE_OTHER
@@ -242,7 +242,7 @@ def test_multiple_redirects():
 
 @pytest.mark.anyio
 async def test_async_too_many_redirects():
-    async with httpx.AsyncClient(transport=httpx.MockTransport(redirects)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(redirects)) as client:
         with pytest.raises(httpx.TooManyRedirects):
             await client.get(
                 "https://example.org/multiple_redirects?count=21", follow_redirects=True
@@ -440,7 +440,7 @@ def test_redirect_custom_scheme():
 
 @pytest.mark.anyio
 async def test_async_invalid_redirect():
-    async with httpx.AsyncClient(transport=httpx.MockTransport(redirects)) as client:
+    async with httpx.AsyncC(transport=httpx.MockTransport(redirects)) as client:
         with pytest.raises(httpx.RemoteProtocolError):
             await client.get(
                 "http://example.org/invalid_redirect", follow_redirects=True

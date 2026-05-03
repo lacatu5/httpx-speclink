@@ -29,7 +29,7 @@ class Auth:
     If the authentication scheme does I/O such as disk access or network calls, or uses
     synchronization primitives such as locks, you should override `.sync_auth_flow()`
     and/or `.async_auth_flow()` instead of `.auth_flow()` to provide specialized
-    implementations that will be used by `Client` and `AsyncClient` respectively.
+    implementations that will be used by `Client` and `AsyncC` respectively.
     """
 
     requires_request_body = False

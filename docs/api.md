@@ -41,9 +41,9 @@
     :docstring:
     :members: headers cookies params auth request get head options post put patch delete stream build_request send close
 
-## `AsyncClient`
+## `AsyncC`
 
-::: httpx.AsyncClient
+::: httpx.AsyncC
     :docstring:
     :members: headers cookies params auth request get head options post put patch delete stream build_request send aclose
 

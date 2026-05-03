@@ -1,5 +1,6 @@
 docs:
-- docs/quickstart.md
+- docs/api.md
+- docs/async.md
 drop_params: true
 max_concurrent: 50
 max_context_items: 30

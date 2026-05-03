@@ -12,10 +12,10 @@ async client for sending outgoing HTTP requests.
 
 ## Making Async requests
 
-To make asynchronous requests, you'll need an `AsyncClient`.
+To make asynchronous requests, you'll need an `AsyncC`.
 
 ```pycon
->>> async with httpx.AsyncClient() as client:
+>>> async with httpx.AsyncC() as client:
 ...     r = await client.get('https://www.example.com/')
 ...
 >>> r
@@ -34,22 +34,22 @@ use async methods.
 
 The request methods are all async, so you should use `response = await client.get(...)` style for all of the following:
 
-* `AsyncClient.get(url, ...)`
-* `AsyncClient.options(url, ...)`
-* `AsyncClient.head(url, ...)`
-* `AsyncClient.post(url, ...)`
-* `AsyncClient.put(url, ...)`
-* `AsyncClient.patch(url, ...)`
-* `AsyncClient.delete(url, ...)`
-* `AsyncClient.request(method, url, ...)`
-* `AsyncClient.send(request, ...)`
+* `AsyncC.get(url, ...)`
+* `AsyncC.options(url, ...)`
+* `AsyncC.head(url, ...)`
+* `AsyncC.post(url, ...)`
+* `AsyncC.put(url, ...)`
+* `AsyncC.patch(url, ...)`
+* `AsyncC.delete(url, ...)`
+* `AsyncC.request(method, url, ...)`
+* `AsyncC.send(request, ...)`
 
 ### Opening and closing clients
 
-Use `async with httpx.AsyncClient()` if you want a context-managed client...
+Use `async with httpx.AsyncC()` if you want a context-managed client...
 
 ```python
-async with httpx.AsyncClient() as client:
+async with httpx.AsyncC() as client:
     ...
 ```
 
@@ -59,17 +59,17 @@ async with httpx.AsyncClient() as client:
 Alternatively, use `await client.aclose()` if you want to close a client explicitly:
 
 ```python
-client = httpx.AsyncClient()
+client = httpx.AsyncC()
 ...
 await client.aclose()
 ```
 
 ### Streaming responses
 
-The `AsyncClient.stream(method, url, ...)` method is an async context block.
+The `AsyncC.stream(method, url, ...)` method is an async context block.
 
 ```pycon
->>> client = httpx.AsyncClient()
+>>> client = httpx.AsyncC()
 >>> async with client.stream('GET', 'https://www.example.com/') as response:
 ...     async for chunk in response.aiter_bytes():
 ...         ...
@@ -93,7 +93,7 @@ import httpx
 from starlette.background import BackgroundTask
 from starlette.responses import StreamingResponse
 
-client = httpx.AsyncClient()
+client = httpx.AsyncC()
 
 async def home(request):
     req = client.build_request("GET", "https://www.example.com/")
@@ -106,7 +106,7 @@ async def home(request):
 
 ### Streaming requests
 
-When sending a streaming request body with an `AsyncClient` instance, you should use an async bytes generator instead of a bytes generator:
+When sending a streaming request body with an `AsyncC` instance, you should use an async bytes generator instead of a bytes generator:
 
 ```python
 async def upload_bytes():
@@ -124,7 +124,7 @@ For instance:
 ```pycon
 >>> import httpx
 >>> transport = httpx.AsyncHTTPTransport(retries=1)
->>> async with httpx.AsyncClient(transport=transport) as client:
+>>> async with httpx.AsyncC(transport=transport) as client:
 >>>     ...
 ```
 
@@ -145,7 +145,7 @@ import asyncio
 import httpx
 
 async def main():
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncC() as client:
         response = await client.get('https://www.example.com/')
         print(response)
 
@@ -162,7 +162,7 @@ import httpx
 import trio
 
 async def main():
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncC() as client:
         response = await client.get('https://www.example.com/')
         print(response)
 
@@ -182,7 +182,7 @@ import httpx
 import anyio
 
 async def main():
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncC() as client:
         response = await client.get('https://www.example.com/')
         print(response)
 
