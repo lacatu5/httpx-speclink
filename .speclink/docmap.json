@@ -1,214 +1,146 @@
 {
-  "codebase_sha": "72d11e15c882ee582854b5051435861217a0fdfb",
+  "codebase_sha": "3059eccf7c79b9e0c74aefb7b0107dd64ddc7afc",
   "mappings": [
     {
-      "doc_file": "docs/quickstart.md",
+      "doc_file": "docs/api.md",
       "sections": [
         {
-          "heading": "Authentication",
-          "hash": "c01c5455abab3f92307508a34bbf84814d80919e489c0beb62ca21e7b4518885",
-          "files": [
-            "httpx/__init__.py",
-            "httpx/_api.py",
-            "httpx/_auth.py",
-            "httpx/_client.py",
-            "httpx/_main.py",
-            "tests/test_auth.py"
-          ]
+          "heading": "Developer Interface",
+          "hash": "dffb59a96f3ec6f89d66a27412cdccde37bc63c6769b4b8e8c473f9c884e58d3",
+          "files": []
         },
         {
-          "heading": "Binary Response Content",
-          "hash": "56a75a77b67248cb2e808f37ad6c18bb21f7784b39fa57933aaebca30621a428",
-          "files": [
-            "httpx/_content.py",
-            "httpx/_decoders.py",
-            "httpx/_models.py",
-            "tests/models/test_responses.py"
-          ]
-        },
-        {
-          "heading": "Cookies",
-          "hash": "d4c0f3fb9c164a4faa705323866c94b2a6ffd9f3bd81d755dac7a7a375c199ce",
-          "files": [
-            "httpx/_api.py",
-            "httpx/_client.py",
-            "httpx/_models.py",
-            "tests/client/test_cookies.py"
-          ]
-        },
-        {
-          "heading": "Custom Headers",
-          "hash": "2a7cb9a770d0507e698e82d4041a6d689df78eb0cd059f05c7c5d3831cd1bf30",
-          "files": [
-            "httpx/_api.py",
-            "httpx/_client.py",
-            "httpx/_main.py",
-            "httpx/_models.py",
-            "tests/client/test_headers.py"
-          ]
-        },
-        {
-          "heading": "Exceptions",
-          "hash": "8f6fa5621a1918d553a20cb67722ec38da248a3ad74e10e95c40a3573f0903d9",
-          "files": [
-            "httpx/_errors.py"
-          ]
-        },
-        {
-          "heading": "JSON Response Content",
-          "hash": "a8e564e44dd704385b4aeddfb1bcfc31d8b3e1f2d4a238365ad1d91547cb3401",
-          "files": [
-            "httpx/_api.py"
-          ]
-        },
-        {
-          "heading": "Passing Parameters in URLs",
-          "hash": "f32e56de8f108dd6226452e6dae3732d43b5d8c59e3aa34c56a3bbbd78c9745b",
-          "files": [
-            "httpx/_api.py",
-            "httpx/_client.py",
-            "httpx/_urlparse.py",
-            "httpx/_urls.py",
-            "tests/models/test_queryparams.py",
-            "tests/models/test_requests.py"
-          ]
-        },
-        {
-          "heading": "QuickStart",
-          "hash": "4a5633845f893eb6ecb9e1bafae75fe664dd43b7425ccd3cd2e5a7b72d79a61c",
+          "heading": "Helper Functions",
+          "hash": "504d9a336679940fdb9fcbf7aecb48a57190cbb6f8256790853e5249988fe247",
           "files": [
             "httpx/__init__.py",
             "httpx/_api.py",
             "httpx/_client.py",
-            "httpx/_models.py",
-            "tests/test_api.py"
-          ]
-        },
-        {
-          "heading": "Redirection and History",
-          "hash": "a4b667e1b9627f3392f8f0f3e26cca92ad6d9349459463aed37d3589f817f290",
-          "files": [
-            "httpx/_api.py",
-            "httpx/_client.py",
-            "httpx/_main.py",
-            "tests/client/test_redirects.py"
-          ]
-        },
-        {
-          "heading": "Response Content",
-          "hash": "ebc51fc78b61fefea587056e594015e91ca0c364838cd6c4699398f1b16cdbc7",
-          "files": [
-            "httpx/_api.py",
-            "httpx/_client.py",
-            "httpx/_content.py",
-            "httpx/_decoders.py",
-            "httpx/_models.py",
-            "tests/models/test_responses.py"
-          ]
-        },
-        {
-          "heading": "Response Headers",
-          "hash": "f125cabb059a5f949cffad4084e591d81548f8a01a5dcc5999e89e3d6420a3df",
-          "files": [
             "httpx/_models.py"
           ]
         },
         {
-          "heading": "Response Status Codes",
-          "hash": "16e1702c92fe99c7c92b2632c2b2a989542177d12c5bc1ad879dc8d9c8f073a8",
-          "files": [
-            "httpx/_api.py",
-            "httpx/_errors.py",
-            "httpx/_http_status.py",
-            "httpx/_models.py",
-            "tests/test_api.py"
-          ]
-        },
-        {
-          "heading": "Sending Binary Request Data",
-          "hash": "8de99614dea3d054107f4ebdcf9a8bf943d3867dd793b85d56894b3a27d82e63",
-          "files": [
-            "httpx/_api.py",
-            "httpx/_client.py",
-            "httpx/_content.py",
-            "httpx/_multipart.py",
-            "httpx/_transports/wsgi.py",
-            "httpx/_types.py",
-            "tests/models/test_requests.py",
-            "tests/test_api.py"
-          ]
-        },
-        {
-          "heading": "Sending Form Encoded Data",
-          "hash": "9fd242cf87db498a33bfa18bb7ac293e05eb84345e59383068c46cc0b25e4a41",
-          "files": [
-            "httpx/_api.py",
-            "httpx/_client.py",
-            "httpx/_multipart.py",
-            "tests/models/test_requests.py"
-          ]
-        },
-        {
-          "heading": "Sending JSON Encoded Data",
-          "hash": "ad0d762548793fc5679b795a5098e175d8ec27abc685b461956478afeef0743d",
-          "files": [
-            "httpx/_api.py",
-            "httpx/_content.py",
-            "tests/models/test_requests.py"
-          ]
-        },
-        {
-          "heading": "Sending Multipart File Uploads",
-          "hash": "5c9b0e3b9d03b3881500c1dde19b27cf66c8ff7f885ec4bd28c8a798601e7508",
-          "files": [
-            "httpx/_api.py",
-            "httpx/_client.py",
-            "httpx/_content.py",
-            "httpx/_multipart.py",
-            "tests/test_multipart.py"
-          ]
-        },
-        {
-          "heading": "Streaming Responses",
-          "hash": "220b21620450c92c390c16ac8873455e16382261b21e03e81009828d0eb9ffb1",
+          "heading": "Helper Functions",
+          "chunk_index": 1,
+          "hash": "504d9a336679940fdb9fcbf7aecb48a57190cbb6f8256790853e5249988fe247",
           "files": [
             "httpx/__init__.py",
             "httpx/_api.py",
             "httpx/_client.py",
-            "httpx/_content.py",
-            "httpx/_decoders.py",
             "httpx/_models.py",
-            "httpx/_transports/asgi.py",
-            "httpx/_transports/default.py",
-            "httpx/_transports/wsgi.py",
             "httpx/_types.py",
-            "tests/models/test_requests.py",
-            "tests/models/test_responses.py",
-            "tests/test_api.py"
+            "httpx/_urls.py"
           ]
         },
         {
-          "heading": "Timeouts",
-          "hash": "7009d93b075d61ba7e893305af52a40c0dc9eeab611ee14673b5d4557d4600f9",
+          "heading": "Helper Functions",
+          "chunk_index": 2,
+          "hash": "504d9a336679940fdb9fcbf7aecb48a57190cbb6f8256790853e5249988fe247",
           "files": [
-            "httpx/_api.py",
-            "httpx/_client.py",
             "httpx/_config.py",
-            "httpx/_main.py",
-            "tests/test_config.py",
-            "tests/test_timeouts.py"
-          ]
-        },
-        {
-          "heading": "Working with URLs",
-          "hash": "00b69fae71d962fc55d080c350e6d2a0448c4ddcdc4c61ae89d095516e7c3d9b",
-          "files": [
-            "httpx/_api.py",
-            "httpx/_helpers.py",
             "httpx/_models.py",
             "httpx/_urlparse.py",
             "httpx/_urls.py"
           ]
+        }
+      ]
+    },
+    {
+      "doc_file": "docs/async.md",
+      "sections": [
+        {
+          "heading": "API Differences",
+          "hash": "3ce7048ce21a43220d329c7036024b74598c699ae11cae9fba8912a465f007b0",
+          "files": []
+        },
+        {
+          "heading": "Async Support",
+          "hash": "b0da7a89b9dcd25bd67c8f155347cd8de5b7aca2c8c6a62830cc3116194aa1cd",
+          "files": [
+            "httpx/__init__.py",
+            "httpx/_client.py",
+            "httpx/_transports/base.py",
+            "httpx/_transports/default.py",
+            "httpx/_types.py"
+          ]
+        },
+        {
+          "heading": "Calling into Python Web Apps",
+          "hash": "c207b37f1bfc64b954c24e11676b2a207ef8582fef329206916dfbf58d815bb1",
+          "files": [
+            "httpx/_transports/asgi.py"
+          ]
+        },
+        {
+          "heading": "Explicit transport instances",
+          "hash": "6d912599cfcefe394fb04a7d49a5cadc8367b8f4e0ca575208771fcf63c9e4da",
+          "files": [
+            "httpx/_transports/__init__.py",
+            "httpx/_transports/default.py"
+          ]
+        },
+        {
+          "heading": "Making Async requests",
+          "hash": "28e6e9db51f590b32a7af45162dbec07fcdfb6cfdc148f02b4ad4aa268329837",
+          "files": [
+            "httpx/__init__.py",
+            "httpx/_client.py"
+          ]
+        },
+        {
+          "heading": "Making requests",
+          "hash": "798fda00fab30e3ea2f3d748ba7622996b531690fcc6998caed2bd923a1d60b1",
+          "files": [
+            "httpx/_api.py",
+            "httpx/_client.py"
+          ]
+        },
+        {
+          "heading": "Opening and closing clients",
+          "hash": "412a5d811254c352fcc635d04fb37c0ce5350596019107ff367ae1306cacc95a",
+          "files": [
+            "httpx/_client.py"
+          ]
+        },
+        {
+          "heading": "Streaming requests",
+          "hash": "cd5cda5b0e56b643dc08191afe70b21d6a49add47c8aea1c0f5800d075e2290c",
+          "files": [
+            "httpx/_api.py",
+            "httpx/_client.py",
+            "httpx/_content.py"
+          ]
+        },
+        {
+          "heading": "Streaming responses",
+          "hash": "f3e118a237e840708354aa12003f3b0245571a4f41409f74d23e0a31cc3e16e8",
+          "files": [
+            "httpx/_api.py",
+            "httpx/_client.py",
+            "httpx/_models.py"
+          ]
+        },
+        {
+          "heading": "Supported async environments",
+          "hash": "531169259e159e39f841bc726fafade5dc95d0aa099194e291a9fdf8be70cf56",
+          "files": [
+            "httpx/_transports/default.py"
+          ]
+        },
+        {
+          "heading": "[AnyIO](https://github.com/agronholm/anyio)",
+          "hash": "dbb7c504e5b07df1c42e7b7ec9dafcc2424e0f0ce83e7b3433d7935386192f99",
+          "files": []
+        },
+        {
+          "heading": "[AsyncIO](https://docs.python.org/3/library/asyncio.html)",
+          "hash": "a0343dc1e504462750388e187e363973399b06125ef5041cb6f1fc3de3c9b4dd",
+          "files": []
+        },
+        {
+          "heading": "[Trio](https://github.com/python-trio/trio)",
+          "hash": "a9b7bd6a7f7a332fc60f1819d321852186f7a6cee76d3bb1c5a9425a95d6f85f",
+          "files": []
         }
       ]
     }
