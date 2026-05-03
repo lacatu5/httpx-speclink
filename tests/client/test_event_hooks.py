@@ -75,7 +75,7 @@ async def test_async_event_hooks():
 
     event_hooks = {"request": [on_request], "response": [on_response]}
 
-    async with httpx.AsyncClient(
+    async with httpx.AsyncC(
         event_hooks=event_hooks, transport=httpx.MockTransport(app)
     ) as http:
         await http.get("http://127.0.0.1:8000/", auth=("username", "password"))
@@ -106,7 +106,7 @@ async def test_async_event_hooks_raising_exception():
 
     event_hooks = {"response": [raise_on_4xx_5xx]}
 
-    async with httpx.AsyncClient(
+    async with httpx.AsyncC(
         event_hooks=event_hooks, transport=httpx.MockTransport(app)
     ) as http:
         try:
@@ -187,7 +187,7 @@ async def test_async_event_hooks_with_redirect():
 
     event_hooks = {"request": [on_request], "response": [on_response]}
 
-    async with httpx.AsyncClient(
+    async with httpx.AsyncC(
         event_hooks=event_hooks,
         transport=httpx.MockTransport(app),
         follow_redirects=True,

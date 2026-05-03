@@ -22,7 +22,7 @@ def test_socks_proxy():
         assert isinstance(transport, httpx.HTTPTransport)
         assert isinstance(transport._pool, httpcore.SOCKSProxy)
 
-        async_client = httpx.AsyncClient(proxy=proxy)
+        async_client = httpx.AsyncC(proxy=proxy)
         async_transport = async_client._transport_for_url(url)
         assert isinstance(async_transport, httpx.AsyncHTTPTransport)
         assert isinstance(async_transport._pool, httpcore.AsyncSOCKSProxy)
@@ -104,7 +104,7 @@ def test_transport_for_request(url, proxies, expected):
 async def test_async_proxy_close():
     try:
         transport = httpx.AsyncHTTPTransport(proxy=PROXY_URL)
-        client = httpx.AsyncClient(mounts={"https://": transport})
+        client = httpx.AsyncC(mounts={"https://": transport})
         await client.get("http://example.com")
     finally:
         await client.aclose()
@@ -222,7 +222,7 @@ def test_unsupported_proxy_scheme():
         ),
     ],
 )
-@pytest.mark.parametrize("client_class", [httpx.Client, httpx.AsyncClient])
+@pytest.mark.parametrize("client_class", [httpx.Client, httpx.AsyncC])
 def test_proxies_environ(monkeypatch, client_class, url, env, expected):
     for name, value in env.items():
         monkeypatch.setenv(name, value)

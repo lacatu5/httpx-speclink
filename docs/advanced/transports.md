@@ -114,7 +114,7 @@ We can make requests directly against the application, like so:
 ```python
 transport = httpx.ASGITransport(app=app)
 
-async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as client:
+async with httpx.AsyncC(transport=transport, base_url="http://testserver") as client:
     r = await client.get("/")
     assert r.status_code == 200
     assert r.text == "Hello World!"
@@ -134,7 +134,7 @@ For example:
 # Instantiate a client that makes ASGI requests with a client IP of "1.2.3.4",
 # on port 123.
 transport = httpx.ASGITransport(app=app, client=("1.2.3.4", 123))
-async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as client:
+async with httpx.AsyncC(transport=transport, base_url="http://testserver") as client:
     ...
 ```
 
@@ -144,7 +144,7 @@ See [the ASGI documentation](https://asgi.readthedocs.io/en/latest/specs/www.htm
 
 It is not in the scope of HTTPX to trigger ASGI lifespan events of your app.
 
-However it is suggested to use `LifespanManager` from [asgi-lifespan](https://github.com/florimondmanca/asgi-lifespan#usage) in pair with `AsyncClient`.
+However it is suggested to use `LifespanManager` from [asgi-lifespan](https://github.com/florimondmanca/asgi-lifespan#usage) in pair with `AsyncC`.
 
 ## Custom transports
 
@@ -152,7 +152,7 @@ A transport instance must implement the low-level Transport API which deals
 with sending a single request, and returning a response. You should either
 subclass `httpx.BaseTransport` to implement a transport to use with `Client`,
 or subclass `httpx.AsyncBaseTransport` to implement a transport to
-use with `AsyncClient`.
+use with `AsyncC`.
 
 At the layer of the transport API we're using the familiar `Request` and
 `Response` models.

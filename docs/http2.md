@@ -34,7 +34,7 @@ $ pip install httpx[http2]
 And then instantiating a client with HTTP/2 support enabled:
 
 ```python
-client = httpx.AsyncClient(http2=True)
+client = httpx.AsyncC(http2=True)
 ...
 ```
 
@@ -43,11 +43,11 @@ HTTP connections are nicely scoped, and will be closed once the context block
 is exited.
 
 ```python
-async with httpx.AsyncClient(http2=True) as client:
+async with httpx.AsyncC(http2=True) as client:
     ...
 ```
 
-HTTP/2 support is available on both `Client` and `AsyncClient`, although it's
+HTTP/2 support is available on both `Client` and `AsyncC`, although it's
 typically more useful in async contexts if you're issuing lots of concurrent
 requests.
 
@@ -62,7 +62,7 @@ You can determine which version of the HTTP protocol was used by examining
 the `.http_version` property on the response.
 
 ```python
-client = httpx.AsyncClient(http2=True)
+client = httpx.AsyncC(http2=True)
 response = await client.get(...)
 print(response.http_version)  # "HTTP/1.0", "HTTP/1.1", or "HTTP/2".
 ```

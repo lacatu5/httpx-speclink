@@ -7,6 +7,11 @@ from ._models import Headers
 from ._types import CertTypes, HeaderTypes, TimeoutTypes
 from ._urls import URL
 
+import ssl
+import warnings
+
+import certifi
+
 if typing.TYPE_CHECKING:
     import ssl  # pragma: no cover
 
@@ -25,10 +30,7 @@ def create_ssl_context(
     cert: CertTypes | None = None,
     trust_env: bool = True,
 ) -> ssl.SSLContext:
-    import ssl
-    import warnings
 
-    import certifi
 
     if verify is True:
         if trust_env and os.environ.get("SSL_CERT_FILE"):  # pragma: nocover
@@ -70,18 +72,7 @@ def create_ssl_context(
 
 
 class Timeout:
-    """
-    Timeout configuration.
 
-    **Usage**:
-
-    Timeout(None)               # No timeouts.
-    Timeout(5.0)                # 5s timeout on all operations.
-    Timeout(None, connect=5.0)  # 5s timeout on connect, no other timeouts.
-    Timeout(5.0, connect=10.0)  # 10s timeout on connect. 5s timeout elsewhere.
-    Timeout(5.0, pool=None)     # No timeout on acquiring connection from pool.
-                                # 5s timeout elsewhere.
-    """
 
     def __init__(
         self,

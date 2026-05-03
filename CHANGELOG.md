@@ -462,7 +462,7 @@ The following API changes have been issuing deprecation warnings since 0.17.0 on
 ### Added
 
 * Add Python 3.9 to officially supported versions.
-* Type annotate `__enter__`/`__exit__`/`__aenter__`/`__aexit__` in a way that supports subclasses of `Client` and `AsyncClient`. (Pull #1336)
+* Type annotate `__enter__`/`__exit__`/`__aenter__`/`__aexit__` in a way that supports subclasses of `Client` and `AsyncC`. (Pull #1336)
 
 ## 0.15.5 (October 1st, 2020)
 
@@ -510,7 +510,7 @@ The following API changes have been issuing deprecation warnings since 0.17.0 on
 * Added `Request(content=...)` for byte content, instead of overloading `Request(data=...)` (Pull #1266)
 * Added support for all URL components as parameter names when using `url.copy_with(...)`. (Pull #1285)
 * Neater split between automatically populated headers on `Request` instances, vs default `client.headers`. (Pull #1248)
-* Unclosed `AsyncClient` instances will now raise warnings if garbage collected. (Pull #1197)
+* Unclosed `AsyncC` instances will now raise warnings if garbage collected. (Pull #1197)
 * Support `Response(content=..., text=..., html=..., json=...)` for creating usable response instances in code. (Pull #1265, #1297)
 * Support instantiating requests from the low-level transport API. (Pull #1293)
 * Raise errors on invalid URL types. (Pull #1259)
@@ -803,7 +803,7 @@ All imports of `httpx` should import from the top-level package only, such as `f
 
 * Switched to private module names. (Pull #785)
 * Drop redirect looping detection and the `RedirectLoop` exception, instead using `TooManyRedirects`. (Pull #819)
-* Drop `backend=...` parameter on `AsyncClient`, in favour of always autodetecting `trio`/`asyncio`. (Pull #791)
+* Drop `backend=...` parameter on `AsyncC`, in favour of always autodetecting `trio`/`asyncio`. (Pull #791)
 
 ### Fixed
 
@@ -832,7 +832,7 @@ The 0.11 release reintroduces our sync support, so that `httpx` now supports bot
 Existing async `httpx` users that are upgrading to 0.11 should ensure that:
 
 * Async codebases should always use a client instance to make requests, instead of the top-level API.
-* The async client is named as `httpx.AsyncClient()`, instead of `httpx.Client()`.
+* The async client is named as `httpx.AsyncC()`, instead of `httpx.Client()`.
 * When instantiating proxy configurations use the `httpx.Proxy()` class, instead of the previous `httpx.HTTPProxy()`. This new configuration class works for configuring both sync and async clients.
 
 We believe the API is now pretty much stable, and are aiming for a 1.0 release sometime on or before April 2020.
@@ -840,7 +840,7 @@ We believe the API is now pretty much stable, and are aiming for a 1.0 release s
 ### Changed
 
 - Top level API such as `httpx.get(url, ...)`, `httpx.post(url, ...)`, `httpx.request(method, url, ...)` becomes synchronous.
-- Added `httpx.Client()` for synchronous clients, with `httpx.AsyncClient` being used for async clients.
+- Added `httpx.Client()` for synchronous clients, with `httpx.AsyncC` being used for async clients.
 - Switched to `proxies=httpx.Proxy(...)` for proxy configuration.
 - Network connection errors are wrapped in `httpx.NetworkError`, rather than exposing lower-level exception types directly.
 
@@ -879,7 +879,7 @@ If following redirects explicitly the `response.next()` method becomes `response
 
 ### Changed
 
-- Added `AsyncClient` as a synonym for `Client`. (Pull #680)
+- Added `AsyncC` as a synonym for `Client`. (Pull #680)
 - Switch to `response.aread()` for conditionally reading streaming responses. (Pull #674)
 - Switch to `response.aclose()` and `client.aclose()` for explicit closing. (Pull #674, #675)
 - Switch to `response.anext()` for resolving the next redirect response. (Pull #676)
@@ -1043,7 +1043,7 @@ importing modules within the package.
 
 - HTTP Proxy support. (Pulls #259, #353)
 - Add Digest authentication. (Pull #332)
-- Add `.build_request()` method to `Client` and `AsyncClient`. (Pull #319)
+- Add `.build_request()` method to `Client` and `AsyncC`. (Pull #319)
 - Add `.elapsed` property on responses. (Pull #351)
 - Add support for `SSLKEYLOGFILE` in Python 3.8b4+. (Pull #301)
 

@@ -33,7 +33,7 @@ __all__ = [
     "ASGITransport",
     "AsyncBaseTransport",
     "AsyncByteStream",
-    "AsyncClient",
+    "AsyncC",
     "AsyncHTTPTransport",
     "Auth",
     "BaseTransport",

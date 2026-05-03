@@ -70,7 +70,7 @@ class ASGITransport(AsyncBaseTransport):
         root_path="/submount",
         client=("1.2.3.4", 123)
     )
-    client = httpx.AsyncClient(transport=transport)
+    client = httpx.AsyncC(transport=transport)
     ```
 
     Arguments:

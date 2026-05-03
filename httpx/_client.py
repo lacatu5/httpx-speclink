@@ -51,12 +51,12 @@ from ._helpers import URLPattern, get_environment_proxies
 if typing.TYPE_CHECKING:
     import ssl  # pragma: no cover
 
-__all__ = ["USE_CLIENT_DEFAULT", "AsyncClient", "Client"]
+__all__ = ["USE_CLIENT_DEFAULT", "AsyncC", "Client"]
 
 # The type annotation for @classmethod and context managers here follows PEP 484
 # https://www.python.org/dev/peps/pep-0484/#annotating-instance-and-class-methods
 T = typing.TypeVar("T", bound="Client")
-U = typing.TypeVar("U", bound="AsyncClient")
+U = typing.TypeVar("U", bound="AsyncC")
 
 
 def _is_https_redirect(url: URL, location: URL) -> bool:
@@ -1304,7 +1304,7 @@ class Client(BaseClient):
                 transport.__exit__(exc_type, exc_value, traceback)
 
 
-class AsyncClient(BaseClient):
+class AsyncC(BaseClient):
     """
     An asynchronous HTTP client, with connection pooling, HTTP/2, redirects,
     cookie persistence, etc.
@@ -1314,7 +1314,7 @@ class AsyncClient(BaseClient):
     Usage:
 
     ```python
-    >>> async with httpx.AsyncClient() as client:
+    >>> async with httpx.AsyncC() as client:
     >>>     response = await client.get('https://example.org')
     ```
 
@@ -1509,7 +1509,7 @@ class AsyncClient(BaseClient):
         response = await client.send(request, ...)
         ```
 
-        See `AsyncClient.build_request()`, `AsyncClient.send()`
+        See `AsyncC.build_request()`, `AsyncC.send()`
         and [Merging of configuration][0] for how the various parameters
         are merged with client-level configuration.
 
@@ -1604,7 +1604,7 @@ class AsyncClient(BaseClient):
 
         The request is sent as-is, unmodified.
 
-        Typically you'll want to build one with `AsyncClient.build_request()`
+        Typically you'll want to build one with `AsyncC.build_request()`
         so that any client-level configuration is merged into the request,
         but passing an explicit `httpx.Request()` is supported as well.
 
@@ -1723,7 +1723,7 @@ class AsyncClient(BaseClient):
 
         if not isinstance(request.stream, AsyncByteStream):
             raise RuntimeError(
-                "Attempted to send a sync request with an AsyncClient instance."
+                "Attempted to send a sync request with an AsyncC instance."
             )
 
         with request_context(request=request):

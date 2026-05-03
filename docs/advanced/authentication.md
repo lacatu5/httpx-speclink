@@ -182,7 +182,7 @@ class MyCustomAuth(httpx.Auth):
         ...
 ```
 
-If you _do_ need to perform I/O other than HTTP requests, such as accessing a disk-based cache, or you need to use concurrency primitives, such as locks, then you should override `.sync_auth_flow()` and `.async_auth_flow()` (instead of `.auth_flow()`). The former will be used by `httpx.Client`, while the latter will be used by `httpx.AsyncClient`.
+If you _do_ need to perform I/O other than HTTP requests, such as accessing a disk-based cache, or you need to use concurrency primitives, such as locks, then you should override `.sync_auth_flow()` and `.async_auth_flow()` (instead of `.auth_flow()`). The former will be used by `httpx.Client`, while the latter will be used by `httpx.AsyncC`.
 
 ```python
 import asyncio
@@ -228,5 +228,5 @@ class MyCustomAuth(httpx.Auth):
         yield request
 
     async def async_auth_flow(self, request):
-        raise RuntimeError("Cannot use a sync authentication class with httpx.AsyncClient")
+        raise RuntimeError("Cannot use a sync authentication class with httpx.AsyncC")
 ```

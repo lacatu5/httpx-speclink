@@ -159,7 +159,7 @@ def stream(
         with client.stream(
             method=method,
             url=url,
-            body=body,
+            content=content,
             data=data,
             files=files,
             json=json,
